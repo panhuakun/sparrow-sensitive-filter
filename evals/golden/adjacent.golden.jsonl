@@ -1,0 +1,10 @@
+{"id":"adjacent-001","input":"密码abc123","expect":{"filtered":true,"types":["PASSWORD"],"content":"密码[REDACTED]"},"wordbank-version":3}
+{"id":"adjacent-002","input":"密钥abc123","expect":{"filtered":true,"types":["SECRET"],"content":"密钥[REDACTED]"},"wordbank-version":3}
+{"id":"adjacent-003","input":"密码abc123, user=jack","expect":{"filtered":true,"types":["PASSWORD"],"content":"密码[REDACTED], user=jack"},"wordbank-version":3}
+{"id":"adjacent-004","input":"密码 abc123","expect":{"filtered":true,"types":["PASSWORD"],"content":"密码 [REDACTED]"},"wordbank-version":3}
+{"id":"adjacent-005","input":"密码是abc123","expect":{"filtered":true,"types":["PASSWORD"],"content":"密码是[REDACTED]"},"wordbank-version":3}
+{"id":"adjacent-006","input":"密码为abc123","expect":{"filtered":true,"types":["PASSWORD"],"content":"密码为[REDACTED]"},"wordbank-version":3}
+{"id":"adjacent-007","input":"密钥是abc123","expect":{"filtered":true,"types":["SECRET"],"content":"密钥是[REDACTED]"},"wordbank-version":3}
+{"id":"adjacent-008","input":"密码错误次数为3次","expect":{"filtered":false,"content":"密码错误次数为3次"},"wordbank-version":3}
+{"id":"adjacent-009","input":"密码是错误","expect":{"filtered":false,"content":"密码是错误"},"wordbank-version":3}
+{"id":"adjacent-010","input":"密码aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","expect":{"filtered":false,"content":"密码aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},"wordbank-version":3}

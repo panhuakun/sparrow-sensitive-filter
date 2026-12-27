@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.sparrow</groupId>
+    <artifactId>sparrow-sensitive-filter</artifactId>
+    <version>1.0.2</version>
+  </parent>
+
+  <artifactId>sparrow-sensitive-filter-start</artifactId>
+  <name>sparrow-sensitive-filter-start</name>
+  <description>本地启动与测试工程：全量配置 + 端到端端点；不参与 install / deploy</description>
+
+  <properties>
+    <!-- 本工程是本地启动与端到端测试用，不进本地仓库、不发布：
+         产物一旦被别的工程依赖，就会出现"以为在跑自己那份代码"的错觉 -->
+    <maven.install.skip>true</maven.install.skip>
+    <maven.deploy.skip>true</maven.deploy.skip>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.sparrow</groupId>
+      <artifactId>sparrow-sensitive-filter-spring</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+
+    <!-- Jackson 3 databind 由 spring-boot-starter-web → spring-boot-starter-jackson 传递引入，
+         判卷测试直接复用，不再重复声明（依赖树里已确认是 compile 传递依赖）。 -->
+
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+        <executions>
+          <execution>
+            <goals>
+              <goal>repackage</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

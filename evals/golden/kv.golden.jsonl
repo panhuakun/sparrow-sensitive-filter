@@ -1,0 +1,20 @@
+{"id":"kv-001","input":"password=123456","expect":{"filtered":true,"types":["PASSWORD"],"content":"password=[REDACTED]"},"wordbank-version":3}
+{"id":"kv-002","input":"password: 123456","expect":{"filtered":true,"types":["PASSWORD"],"content":"password: [REDACTED]"},"wordbank-version":3}
+{"id":"kv-003","input":"password -> 123456","expect":{"filtered":true,"types":["PASSWORD"],"content":"password -> [REDACTED]"},"wordbank-version":3}
+{"id":"kv-004","input":"password := 123456","expect":{"filtered":true,"types":["PASSWORD"],"content":"password := [REDACTED]"},"wordbank-version":3}
+{"id":"kv-005","input":"password [123456]","expect":{"filtered":true,"types":["PASSWORD"],"content":"password [REDACTED]"},"wordbank-version":3}
+{"id":"kv-006","input":"token=abc, user=jack","expect":{"filtered":true,"types":["TOKEN"],"content":"token=[REDACTED], user=jack"},"wordbank-version":3}
+{"id":"kv-007","input":"Authorization: Bearer abcdef","expect":{"filtered":true,"types":["AUTH"],"content":"Authorization: [REDACTED]"},"wordbank-version":3}
+{"id":"kv-008","input":"password=123456\norderId=123456","expect":{"filtered":true,"types":["PASSWORD"],"content":"password=[REDACTED]\norderId=123456"},"wordbank-version":3}
+{"id":"kv-009","input":"服务 启动 成功","expect":{"filtered":false,"content":"服务 启动 成功"},"wordbank-version":3}
+{"id":"kv-010","input":"time 12:30","expect":{"filtered":false,"content":"time 12:30"},"wordbank-version":3}
+{"id":"kv-011","input":"url=https://example.com?token=abc","expect":{"filtered":true,"types":["TOKEN"],"content":"url=https://example.com?token=[REDACTED]"},"wordbank-version":3}
+{"id":"kv-012","input":"app start --password=abc123 --port 8080","expect":{"filtered":true,"types":["PASSWORD"],"content":"app start --password=[REDACTED] --port 8080"},"wordbank-version":3}
+{"id":"kv-013","input":"SELECT * FROM t WHERE pwd='abc123' AND id=1","expect":{"filtered":true,"types":["PASSWORD"],"content":"SELECT * FROM t WHERE pwd='[REDACTED]' AND id=1"},"wordbank-version":3}
+{"id":"kv-014","input":"password='abc123'","expect":{"filtered":true,"types":["PASSWORD"],"content":"password='[REDACTED]'"},"wordbank-version":3}
+{"id":"kv-015","input":"password=a secret=b token=c","expect":{"filtered":true,"types":["PASSWORD","SECRET","TOKEN"],"content":"password=[REDACTED] secret=[REDACTED] token=[REDACTED]"},"wordbank-version":3}
+{"id":"kv-016","input":"密码：abc123\npassword=def456","expect":{"filtered":true,"types":["PASSWORD"],"content":"密码：[REDACTED]\npassword=[REDACTED]"},"wordbank-version":3}
+{"id":"kv-017","input":"密钥：abc123","expect":{"filtered":true,"types":["SECRET"],"content":"密钥：[REDACTED]"},"wordbank-version":3}
+{"id":"kv-018","input":"<input type=\"password\" value=\"abc123\">","expect":{"filtered":true,"types":["PASSWORD"],"content":"<input type=\"password\" value=\"[REDACTED]\">"},"wordbank-version":3}
+{"id":"kv-019","input":"耗时 12ms status=OK","expect":{"filtered":false,"content":"耗时 12ms status=OK"},"wordbank-version":3}
+{"id":"kv-020","input":"app start --password abc123 --port 8080","expect":{"filtered":false,"content":"app start --password abc123 --port 8080"},"wordbank-version":3}

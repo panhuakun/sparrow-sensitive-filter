@@ -1,0 +1,7 @@
+{"id":"exempt-001","input":"password=***","expect":{"filtered":false,"content":"password=***"},"wordbank-version":3}
+{"id":"exempt-002","input":"password=******","expect":{"filtered":false,"content":"password=******"},"wordbank-version":3}
+{"id":"exempt-003","input":"password=[REDACTED]","expect":{"filtered":false,"content":"password=[REDACTED]"},"wordbank-version":3}
+{"id":"exempt-004","input":"password=[redacted]","expect":{"filtered":false,"content":"password=[redacted]"},"wordbank-version":3}
+{"id":"exempt-005","input":"passwordPolicy=8","expect":{"filtered":false,"content":"passwordPolicy=8"},"wordbank-version":3}
+{"id":"exempt-006","input":"passwordHash=abc","expect":{"filtered":false,"content":"passwordHash=abc"},"wordbank-version":3}
+{"id":"exempt-007","input":"{\"password\":\"***\",\"user\":\"jack\"}","expect":{"filtered":false,"content":"{\"password\":\"***\",\"user\":\"jack\"}"},"wordbank-version":3}

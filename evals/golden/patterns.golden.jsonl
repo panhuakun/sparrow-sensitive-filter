@@ -1,0 +1,12 @@
+{"id":"pattern-001","input":"手机号 13800138000","expect":{"filtered":true,"types":["PHONE"],"content":"手机号 [REDACTED]"},"wordbank-version":3}
+{"id":"pattern-002","input":"身份证 11010519491231002X","expect":{"filtered":true,"types":["ID_CARD"],"content":"身份证 [REDACTED]"},"wordbank-version":3}
+{"id":"pattern-003","input":"邮箱 user@example.com","expect":{"filtered":true,"types":["EMAIL"],"content":"邮箱 [REDACTED]"},"wordbank-version":3}
+{"id":"pattern-004","input":"卡号 4111111111111111","expect":{"filtered":true,"types":["BANK_CARD"],"content":"卡号 [REDACTED]"},"wordbank-version":3}
+{"id":"pattern-005","input":"token=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.abc123","expect":{"filtered":true,"types":["TOKEN"],"content":"token=[REDACTED]"},"wordbank-version":3}
+{"id":"pattern-006","input":"-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEA\n-----END RSA PRIVATE KEY-----","expect":{"filtered":true,"types":["PRIVATE_KEY"],"content":"[REDACTED]"},"wordbank-version":3}
+{"id":"pattern-007","input":"orderId=1234567890123","expect":{"filtered":false,"content":"orderId=1234567890123"},"wordbank-version":3}
+{"id":"pattern-008","input":"身份证 110105194912310021","expect":{"filtered":false,"content":"身份证 110105194912310021"},"wordbank-version":3}
+{"id":"pattern-009","input":"138001380001234","expect":{"filtered":false,"content":"138001380001234"},"wordbank-version":3}
+{"id":"pattern-010","input":"user@localhost","expect":{"filtered":false,"content":"user@localhost"},"wordbank-version":3}
+{"id":"pattern-011","input":"耗时 12ms status=OK","expect":{"filtered":false,"content":"耗时 12ms status=OK"},"wordbank-version":3}
+{"id":"pattern-012","input":"2024010112345678","expect":{"filtered":false,"content":"2024010112345678"},"wordbank-version":3}

@@ -1,0 +1,20 @@
+{"id":"json-001","input":"{\"password\":\"123456\"}","expect":{"filtered":true,"types":["PASSWORD"],"content":"{\"password\":\"[REDACTED]\"}"},"wordbank-version":3}
+{"id":"json-002","input":"{\"db\":{\"secret\":\"abc\"}}","expect":{"filtered":true,"types":["SECRET"],"content":"{\"db\":{\"secret\":\"[REDACTED]\"}}"},"wordbank-version":3}
+{"id":"json-003","input":"{\"a\":1,\"token\":\"xyz\"}","expect":{"filtered":true,"types":["TOKEN"],"content":"{\"a\":1,\"token\":\"[REDACTED]\"}"},"wordbank-version":3}
+{"id":"json-004","input":"{\"user\":\"jack\",\"order\":{\"id\":\"A1\"}}","expect":{"filtered":false,"content":"{\"user\":\"jack\",\"order\":{\"id\":\"A1\"}}"},"wordbank-version":3}
+{"id":"json-005","input":"{\"password\":\"abc\"","expect":{"filtered":true,"types":["PASSWORD"],"content":"{\"password\":\"[REDACTED]\""},"wordbank-version":3}
+{"id":"json-006","input":"[{\"password\":\"abc\"},{\"user\":\"jack\"}]","expect":{"filtered":true,"types":["PASSWORD"],"content":"[{\"password\":\"[REDACTED]\"},{\"user\":\"jack\"}]"},"wordbank-version":3}
+{"id":"json-007","input":"{\"Authorization\":\"Bearer abcdef\"}","expect":{"filtered":true,"types":["AUTH"],"content":"{\"Authorization\":\"[REDACTED]\"}"},"wordbank-version":3}
+{"id":"json-008","input":"{\n  \"user\": \"jack\",\n  \"password\": \"abc123\"\n}","expect":{"filtered":true,"types":["PASSWORD"],"content":"{\n  \"user\": \"jack\",\n  \"password\": \"[REDACTED]\"\n}"},"wordbank-version":3}
+{"id":"json-009","input":"{\n  \"password\":\n  \"abc123\"\n}","expect":{"filtered":true,"types":["PASSWORD"],"content":"{\n  \"password\":\n  \"[REDACTED]\"\n}"},"wordbank-version":3}
+{"id":"json-010","input":"{\"password\":{\"k\":\"v\"}}","expect":{"filtered":false,"content":"{\"password\":{\"k\":\"v\"}}"},"wordbank-version":3}
+{"id":"json-011","input":"{\"pass\\u0077ord\":\"abc\"}","expect":{"filtered":true,"types":["PASSWORD"],"content":"{\"pass\\u0077ord\":\"[REDACTED]\"}"},"wordbank-version":3}
+{"id":"json-012","input":"{\"password\":123}","expect":{"filtered":true,"types":["PASSWORD"],"content":"{\"password\":[REDACTED]}"},"wordbank-version":3}
+{"id":"json-013","input":"{\"msg\":\"{\\\"password\\\":\\\"abc\\\"}\"}","expect":{"filtered":true,"types":["PASSWORD"],"content":"{\"msg\":\"{\\\"password\\\":\\\"[REDACTED]\\\"}\"}"},"wordbank-version":3}
+{"id":"json-014","input":"{\"msg\":\"{\\\"msg\\\":\\\"{\\\\\\\"password\\\\\\\":\\\\\\\"abc\\\\\\\"}\\\"}\"}","expect":{"filtered":true,"types":["PASSWORD"],"content":"{\"msg\":\"{\\\"msg\\\":\\\"{\\\\\\\"password\\\\\\\":\\\\\\\"[REDACTED]\\\\\\\"}\\\"}\"}"},"wordbank-version":3}
+{"id":"json-015","input":"{\\\"msg\\\":\\\"{\\\\\\\"password\\\\\\\":\\\\\\\"abc\\\\\\\"}\\\"}","expect":{"filtered":true,"types":["PASSWORD"],"content":"{\\\"msg\\\":\\\"{\\\\\\\"password\\\\\\\":\\\\\\\"[REDACTED]\\\\\\\"}\\\"}"},"wordbank-version":3}
+{"id":"json-016","input":"[{\\\"password\\\":\\\"abc\\\"}]","expect":{"filtered":true,"types":["PASSWORD"],"content":"[{\\\"password\\\":\\\"[REDACTED]\\\"}]"},"wordbank-version":3}
+{"id":"json-017","input":"{\"password\":\"abc","expect":{"filtered":true,"types":["PASSWORD"],"content":"{\"password\":\"[REDACTED]"},"wordbank-version":3}
+{"id":"json-018","input":"{\\\"msg\\\":\\\"{\\\\\\\"password\\\\\\\":\\\\\\\"abc","expect":{"filtered":true,"types":["PASSWORD"],"content":"{\\\"msg\\\":\\\"{\\\\\\\"password\\\\\\\":\\\\\\\"[REDACTED]"},"wordbank-version":3}
+{"id":"json-019","input":"{\\\"msg\\\":\\\"{\\\\\\\"password\\\\\\\": \\\\\\\"abc\\\\\\\"}\\\"}","expect":{"filtered":true,"types":["PASSWORD"],"content":"{\\\"msg\\\":\\\"{\\\\\\\"password\\\\\\\": \\\\\\\"[REDACTED]\\\\\\\"}\\\"}"},"wordbank-version":3}
+{"id":"json-020","input":"{\\\"msg\\\":\\\"{\\\\\\\"password\\\\\\\": \\\\\\\"abc","expect":{"filtered":true,"types":["PASSWORD"],"content":"{\\\"msg\\\":\\\"{\\\\\\\"password\\\\\\\": \\\\\\\"[REDACTED]"},"wordbank-version":3}

@@ -1,0 +1,9 @@
+{"id":"person-001","input":"姓名：张三","expect":{"filtered":true,"types":["PERSON_NAME"],"content":"姓名：[REDACTED]"},"wordbank-version":3}
+{"id":"person-002","input":"发件人：李四（附件 hcs.rar）","expect":{"filtered":true,"types":["PERSON_NAME"],"content":"发件人：[REDACTED]（附件 hcs.rar）"},"wordbank-version":3}
+{"id":"person-003","input":"姓名：`王小明`\n\n## 后续","expect":{"filtered":true,"types":["PERSON_NAME"],"content":"姓名：`[REDACTED]`\n\n## 后续"},"wordbank-version":3}
+{"id":"person-004","input":"\"发件人\":\"李四\"","expect":{"filtered":true,"types":["PERSON_NAME"],"content":"\"发件人\":\"[REDACTED]\""},"wordbank-version":3}
+{"id":"person-005","input":"张三<[REDACTED]>","expect":{"filtered":true,"types":["PERSON_NAME"],"content":"[REDACTED]<[REDACTED]>"},"wordbank-version":3}
+{"id":"person-006","input":"发件人 PowerMail","expect":{"filtered":false,"content":"发件人 PowerMail"},"wordbank-version":3}
+{"id":"person-007","input":"姓名：","expect":{"filtered":false,"content":"姓名："},"wordbank-version":3}
+{"id":"person-008","input":"用户登录成功","expect":{"filtered":false,"content":"用户登录成功"},"wordbank-version":3}
+{"id":"person-009","input":"姓名：`王小明`\\n\\n## 后续","expect":{"filtered":true,"types":["PERSON_NAME"],"content":"姓名：`[REDACTED]`\\n\\n## 后续"},"wordbank-version":3}

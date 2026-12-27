@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.sparrow</groupId>
+    <artifactId>sparrow-sensitive-filter</artifactId>
+    <version>1.0.2</version>
+  </parent>
+
+  <artifactId>sparrow-sensitive-filter-core</artifactId>
+  <name>sparrow-sensitive-filter-core</name>
+  <description>内核：归一化 / 词库查询 / 命中判定 / 区间合并 / 脱敏替换 —— 纯 Java，不依赖 Spring</description>
+
+  <dependencies>
+    <!-- 刻意不依赖 Jackson：JSON 里的 "key":"value" 与普通键值对是同一个结构，由字段规则统一判定，
+         内核因此保持零 JSON 解析依赖（早期版本引过 jackson-core，但一次都没 import 过，
+         这类"声明了却不用"的依赖只会让人以为内核里有 JSON 适配层）。 -->
+
+    <!-- SnakeYAML：词库 yml 解析。纯 Java，不引入 Spring。
+         解析只有这一份实现，Spring 侧也走它，避免两套 yml 规则漂移。 -->
+    <dependency>
+      <groupId>org.yaml</groupId>
+      <artifactId>snakeyaml</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.assertj</groupId>
+      <artifactId>assertj-core</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>ban-spring-dependencies</id>
+            <goals>
+              <goal>enforce</goal>
+            </goals>
+            <configuration>
+              <rules>
+                <!-- core 是唯一真源，必须能在没有任何 Spring 依赖的工程中编译运行。
+                     靠工具挡而不是靠自觉：一旦有人 import 了 Spring，构建立即失败。 -->
+                <bannedDependencies>
+                  <searchTransitive>true</searchTransitive>
+                  <excludes>
+                    <exclude>org.springframework:*</exclude>
+                    <exclude>org.springframework.boot:*</exclude>
+                    <exclude>jakarta.*:*</exclude>
+                    <!-- JSON 由字段规则统一判定，内核不需要 JSON 解析器。
+                         只写在注释里挡不住下一次"反正先引进来"的依赖。 -->
+                    <exclude>com.fasterxml.jackson.*:*</exclude>
+                    <exclude>tools.jackson.*:*</exclude>
+                  </excludes>
+                  <message>core 不得依赖 Spring / Jakarta EE / Jackson：内核必须能被普通 JDK 工程独立使用</message>
+                </bannedDependencies>
+              </rules>
+              <fail>true</fail>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

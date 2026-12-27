@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.sparrow</groupId>
+    <artifactId>sparrow-sensitive-filter</artifactId>
+    <version>1.0.2</version>
+  </parent>
+
+  <artifactId>sparrow-sensitive-filter-spring</artifactId>
+  <name>sparrow-sensitive-filter-spring</name>
+  <description>Spring 包装工程：yml 绑定 + 自动配置 + Spring 自定义规则接入内核</description>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.sparrow</groupId>
+      <artifactId>sparrow-sensitive-filter-core</artifactId>
+    </dependency>
+
+    <!-- 只依赖自动配置所需的最小集合，不引 starter-web：
+         宿主工程用不用 Web 与本组件无关 -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-autoconfigure</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot</artifactId>
+    </dependency>
+
+    <!-- 日志门面：只依赖 API，不绑定实现（实现由宿主工程决定） -->
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-api</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-configuration-processor</artifactId>
+      <optional>true</optional>
+    </dependency>
+
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.assertj</groupId>
+      <artifactId>assertj-core</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>

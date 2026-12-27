@@ -1,0 +1,31 @@
+{"id":"fields-001","input":"password=123456","expect":{"filtered":true,"types":["PASSWORD"],"content":"password=[REDACTED]"},"wordbank-version":3}
+{"id":"fields-002","input":"PASSWORD=123","expect":{"filtered":true,"types":["PASSWORD"],"content":"PASSWORD=[REDACTED]"},"wordbank-version":3}
+{"id":"fields-003","input":"user_password=123","expect":{"filtered":true,"types":["PASSWORD"],"content":"user_password=[REDACTED]"},"wordbank-version":3}
+{"id":"fields-004","input":"dbPassword=x","expect":{"filtered":true,"types":["PASSWORD"],"content":"dbPassword=[REDACTED]"},"wordbank-version":3}
+{"id":"fields-005","input":"apiKey=x","expect":{"filtered":true,"types":["SECRET"],"content":"apiKey=[REDACTED]"},"wordbank-version":3}
+{"id":"fields-006","input":"accessToken=xyz","expect":{"filtered":true,"types":["TOKEN"],"content":"accessToken=[REDACTED]"},"wordbank-version":3}
+{"id":"fields-007","input":"secret=abc","expect":{"filtered":true,"types":["SECRET"],"content":"secret=[REDACTED]"},"wordbank-version":3}
+{"id":"fields-008","input":"authorization=abc","expect":{"filtered":true,"types":["AUTH"],"content":"authorization=[REDACTED]"},"wordbank-version":3}
+{"id":"fields-009","input":"cookie=sid","expect":{"filtered":true,"types":["SESSION"],"content":"cookie=[REDACTED]"},"wordbank-version":3}
+{"id":"fields-010","input":"ｐａｓｓｗｏｒｄ=123","expect":{"filtered":true,"types":["PASSWORD"],"content":"ｐａｓｓｗｏｒｄ=[REDACTED]"},"wordbank-version":3}
+{"id":"fields-011","input":"pass\u200Bword=123","expect":{"filtered":true,"types":["PASSWORD"],"content":"pass\u200Bword=[REDACTED]"},"wordbank-version":3}
+{"id":"fields-012","input":"passwordHash=abc","expect":{"filtered":false,"content":"passwordHash=abc"},"wordbank-version":3}
+{"id":"fields-013","input":"passwordPolicy=8","expect":{"filtered":false,"content":"passwordPolicy=8"},"wordbank-version":3}
+{"id":"fields-014","input":"tokenId=456","expect":{"filtered":false,"content":"tokenId=456"},"wordbank-version":3}
+{"id":"fields-015","input":"orderId=123456","expect":{"filtered":false,"content":"orderId=123456"},"wordbank-version":3}
+{"id":"fields-016","input":"服务启动成功","expect":{"filtered":false,"content":"服务启动成功"},"wordbank-version":3}
+{"id":"fields-017","input":"tokenizer=abc","expect":{"filtered":false,"content":"tokenizer=abc"},"wordbank-version":3}
+{"id":"fields-018","input":"secretary=abc","expect":{"filtered":false,"content":"secretary=abc"},"wordbank-version":3}
+{"id":"fields-019","input":"accessTokenExpires=123","expect":{"filtered":false,"content":"accessTokenExpires=123"},"wordbank-version":3}
+{"id":"fields-020","input":"my_password_file=/tmp/x","expect":{"filtered":false,"content":"my_password_file=/tmp/x"},"wordbank-version":3}
+{"id":"fields-021","input":"password.txt=/tmp/x","expect":{"filtered":false,"content":"password.txt=/tmp/x"},"wordbank-version":3}
+{"id":"fields-022","input":"日志password=secret","expect":{"filtered":true,"types":["PASSWORD"],"content":"日志password=[REDACTED]"},"wordbank-version":3}
+{"id":"fields-023","input":"调用接口password=secret 后缀保留","expect":{"filtered":true,"types":["PASSWORD"],"content":"调用接口password=[REDACTED] 后缀保留"},"wordbank-version":3}
+{"id":"fields-024","input":"Hai-Api-Key: dummy-api-key","expect":{"filtered":true,"types":["SECRET"],"content":"Hai-Api-Key: [REDACTED]"},"wordbank-version":3}
+{"id":"fields-025","input":"x-api-key=dummy","expect":{"filtered":true,"types":["SECRET"],"content":"x-api-key=[REDACTED]"},"wordbank-version":3}
+{"id":"fields-026","input":"{\"Hai-user-name\":\"emhhbmdzYW4=\"}","expect":{"filtered":true,"types":["PERSON_NAME"],"content":"{\"Hai-user-name\":\"[REDACTED]\"}"},"wordbank-version":3}
+{"id":"fields-027","input":"user_name=zhangsan","expect":{"filtered":true,"types":["PERSON_NAME"],"content":"user_name=[REDACTED]"},"wordbank-version":3}
+{"id":"fields-028","input":"user.name=%E5%BC%A0%E4%B8%89","expect":{"filtered":true,"types":["PERSON_NAME"],"content":"user.name=[REDACTED]"},"wordbank-version":3}
+{"id":"fields-029","input":"work.id=P56000222,user.id=E5175AE74458075BE040930A22FC614E","expect":{"filtered":true,"types":["CUSTOM"],"content":"work.id=[REDACTED],user.id=[REDACTED]"},"wordbank-version":3}
+{"id":"fields-030","input":"{\"Hai-user-code\":\"UDU2MDAwMjIy\"}","expect":{"filtered":true,"types":["CUSTOM"],"content":"{\"Hai-user-code\":\"[REDACTED]\"}"},"wordbank-version":3}
+{"id":"fields-031","input":"work_id=12345 userId=67890","expect":{"filtered":true,"types":["CUSTOM"],"content":"work_id=[REDACTED] userId=[REDACTED]"},"wordbank-version":3}

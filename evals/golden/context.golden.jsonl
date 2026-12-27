@@ -1,0 +1,13 @@
+{"id":"context-001","input":"密码：123456","expect":{"filtered":true,"types":["PASSWORD"],"content":"密码：[REDACTED]"},"wordbank-version":3}
+{"id":"context-002","input":"密码: 123456","expect":{"filtered":true,"types":["PASSWORD"],"content":"密码: [REDACTED]"},"wordbank-version":3}
+{"id":"context-003","input":"密码：\n123456","expect":{"filtered":true,"types":["PASSWORD"],"content":"密码：\n[REDACTED]"},"wordbank-version":3}
+{"id":"context-004","input":"登录请求：\n用户名：admin\n密码：\n123456","expect":{"filtered":true,"types":["PASSWORD"],"content":"登录请求：\n用户名：admin\n密码：\n[REDACTED]"},"wordbank-version":3}
+{"id":"context-005","input":"密码错误次数为3次","expect":{"filtered":false,"content":"密码错误次数为3次"},"wordbank-version":3}
+{"id":"context-006","input":"服务启动成功","expect":{"filtered":false,"content":"服务启动成功"},"wordbank-version":3}
+{"id":"context-007","input":"用户登录成功","expect":{"filtered":false,"content":"用户登录成功"},"wordbank-version":3}
+{"id":"context-008","input":"密码：","expect":{"filtered":false,"suspects":["PASSWORD"],"content":"密码："},"wordbank-version":3}
+{"id":"context-009","input":"密码：\n用户名：admin","expect":{"filtered":false,"suspects":["PASSWORD"],"content":"密码：\n用户名：admin"},"wordbank-version":3}
+{"id":"context-010","input":"密码：\n\n\n123456","expect":{"filtered":false,"suspects":["PASSWORD"],"content":"密码：\n\n\n123456"},"wordbank-version":3}
+{"id":"context-011","input":"abc123 是密码","expect":{"filtered":false,"suspects":["PASSWORD"],"content":"abc123 是密码"},"wordbank-version":3}
+{"id":"context-012","input":"login failed with secret abc123","expect":{"filtered":false,"content":"login failed with secret abc123"},"wordbank-version":3}
+{"id":"context-013","input":"msg=\"the password is wrong\"","expect":{"filtered":false,"content":"msg=\"the password is wrong\""},"wordbank-version":3}

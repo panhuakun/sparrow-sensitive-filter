@@ -1,0 +1,74 @@
+# 敏感词库 —— 词条内容属于「人拥有资产」。
+#
+# 使用方只写“一段示例 + 其中哪一段敏感”，加载器展开成字段名 / 提示词：
+#   - text: "密码：abc"  sensitive: "abc"  → 密码 是提示词/字段名（敏感值紧跟分隔符）
+#   - text: "密码abc"    sensitive: "abc"  → 密码 是紧邻提示词（无分隔符，值必须紧贴）
+#   - text: "abc" 且 sensitive: "abc"        → 拒绝：没有前后文，无法推断可复用规则
+#
+# type 必填（PASSWORD / SECRET / TOKEN …），便于统计、优先级与判卷。
+# max-value-length 可选，表示该词条最多脱敏多少字符；超长按“没取到有效值”处理，不截断脱敏。
+# 顶层 default-adjacent-max-value-length 可选：只约束紧邻形态，未单独写 max-value-length 时用它；
+# 不写时字段/邻近不设上限，紧邻默认 64。
+# 顶层 parse-json-string-values 默认 true：逐层反转义后再扫描，字符串里再套一层也只脱最内层；截断报文同样适用。
+#
+# 换词库必须同步换 evals/golden/**（每行 wordbank-version）与 evals/budgets.json 的 wordbankVersion。
+# 词条内容 / 格式 / 匹配语义属于人拥有资产，增删改走 contract-change。
+
+version: 3
+
+samples:
+  # 字段名：英文键名按“规范化后全名相等 / 末位词相等”命中，不做任意包含匹配
+  - {text: "password=abc", sensitive: "abc", type: PASSWORD}
+  - {text: "passwd=abc", sensitive: "abc", type: PASSWORD}
+  - {text: "pwd=abc", sensitive: "abc", type: PASSWORD}
+  - {text: "dbPassword=abc", sensitive: "abc", type: PASSWORD}
+
+  - {text: "secret=abc", sensitive: "abc", type: SECRET}
+  - {text: "secretKey=abc", sensitive: "abc", type: SECRET}
+  - {text: "apiKey=abc", sensitive: "abc", type: SECRET}
+  - {text: "accessKey=abc", sensitive: "abc", type: SECRET}
+  - {text: "privateKey=abc", sensitive: "abc", type: SECRET}
+
+  - {text: "token=abc", sensitive: "abc", type: TOKEN}
+  - {text: "accessToken=abc", sensitive: "abc", type: TOKEN}
+  - {text: "refreshToken=abc", sensitive: "abc", type: TOKEN}
+
+  - {text: "authorization=abc", sensitive: "abc", type: AUTH}
+  - {text: "credential=abc", sensitive: "abc", type: AUTH}
+
+  - {text: "cookie=abc", sensitive: "abc", type: SESSION}
+  - {text: "set-cookie=abc", sensitive: "abc", type: SESSION}
+  - {text: "sessionId=abc", sensitive: "abc", type: SESSION}
+
+  # 中文提示词：纯中文词条同时登记为字段名与邻近提示词，
+  # 既覆盖“用户密码：xxx”，也保留“提示词在、值定位不到”的疑似上报。
+  - {text: "密码：abc", sensitive: "abc", type: PASSWORD}
+  - {text: "密钥：abc", sensitive: "abc", type: SECRET}
+
+  # 无分隔符紧邻形态：值必须紧贴提示词，且只收英文/数字（默认最长 64）。
+  # 这是显式声明，不是把所有“密码 + 任意词”都当值：密码错误 不会命中；
+  # 密码 abc / 密码是abc / 密码为abc 由同一套紧邻取值覆盖。
+  - {text: "密码abc", sensitive: "abc", type: PASSWORD}
+  - {text: "密钥abc", sensitive: "abc", type: SECRET}
+
+  # 人名：用户名键值整段替换（值可能是明文 / URL 编码 / Base64，不解码也不残留）。
+  # 中文提示词只由人名规则取紧随分隔符后的 2~4 个汉字，不吞引号/转义符/后续文案。
+  - {text: "user_name=abc", sensitive: "abc", type: PERSON_NAME}
+  - {text: "姓名：abc", sensitive: "abc", type: PERSON_NAME}
+  - {text: "发件人：abc", sensitive: "abc", type: PERSON_NAME}
+  - {text: "收件人：abc", sensitive: "abc", type: PERSON_NAME}
+  - {text: "联系人：abc", sensitive: "abc", type: PERSON_NAME}
+  - {text: "负责人：abc", sensitive: "abc", type: PERSON_NAME}
+
+  # 用户 / 工号标识：work.id、user.id、Hai-user-code 的值可能是工号、GUID、Base64，
+  # 整段替换，不解码也不残留；值本身不是人名，类型归为 CUSTOM。
+  - {text: "work.id=abc", sensitive: "abc", type: CUSTOM}
+  - {text: "user.id=abc", sensitive: "abc", type: CUSTOM}
+  - {text: "userCode=abc", sensitive: "abc", type: CUSTOM}
+
+# 豁免：优先于一切敏感判定。值豁免用于“本来就已打码”的情况。
+exempt-values: ["***", "******", "[REDACTED]", "[redacted]"]
+exempt-names: []
+
+# 默认全部格式类开启；要关掉某类（如订单号被当手机号）在这里列类型名。
+disabled-patterns: []

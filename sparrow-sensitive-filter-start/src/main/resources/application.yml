@@ -1,0 +1,34 @@
+# 本地启动与端到端测试用的全量配置。
+# 该模块不参与 install / deploy，配置只服务于本地运行。
+server:
+  port: 8786
+  # 端点只服务本地联调；不写 address 时 Spring Boot 默认绑 0.0.0.0/::，
+  # 会把只该本机访问的接口暴露到局域网。
+  address: 127.0.0.1
+
+spring:
+  application:
+    name: sparrow-sensitive-filter-start
+
+sparrow:
+  sensitive-filter:
+    enabled: true
+    replacement: "[REDACTED]"
+    # 分块大小（单次扫描的最大字符数），不是输入上限：超过它的文本会在行首自动分块。
+    max-length: 65536
+    # 识别不确定（出现敏感提示词但定位不到值）时的兜底：标记放行 + 人工复核
+    fallback: MARK_AND_PASS
+    # 词库位置是嵌套键 wordbank.location（对应 SensitiveFilterProperties.WordbankProperties）。
+    # 写成平铺的 wordbank-location 不会报错、而是被静默忽略 —— 启动日志会打印实际生效的位置与版本，改完对一眼。
+    # 支持 classpath: 与 file: 两种前缀。
+    wordbank:
+      location: classpath:wordbank/sensitive-wordbank.yml
+    # 检测器开关。没有 json 键：JSON 的 "key":"value" 与普通键值对共用同一套判定，没有独立开关。
+    detectors:
+      field: true
+      pattern: true
+      context: true
+
+logging:
+  level:
+    com.sparrow.sensitivefilter: INFO
